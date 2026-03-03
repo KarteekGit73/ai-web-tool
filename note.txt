@@ -1,0 +1,126 @@
+app.py (Application Entry Point)
+🔹 What it is:
+
+Main starting file of your application.
+
+🔹 What it does:
+
+Creates Flask app
+
+Registers routes
+
+Starts the server
+
+🔹 Why we need it:
+
+Without this file, your application won’t run.
+
+====================
+
+2️⃣ config.py (Configuration Layer)
+🔹 What it is:
+
+Central place to store configuration values.
+
+🔹 What it does:
+
+Loads environment variables
+
+Stores API key
+
+Keeps sensitive data separate
+
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+
+=====================
+
+📁 3️⃣ .env (Environment File)
+🔹 What it is:
+
+A file that stores secret values.
+
+🔹 What it does:
+
+Stores:
+
+OPENAI_API_KEY=your_key_here
+🔹 Why we need it:
+
+Security best practice.
+
+You NEVER push this to GitHub.
+
+===================
+
+pip install -r requirements.txt
+
+Without this:
+Other developers don’t know what packages your project needs.
+
+========================
+
+5️⃣ routes/chat_routes.py (Controller Layer)
+🔹 What it is:
+
+Handles HTTP requests.
+
+🔹 What it does:
+
+Accepts request from browser
+
+Extracts user message
+
+Calls service layer
+
+Returns JSON response
+
+=====================
+
+📁 6️⃣ services/openai_service.py (Business Logic Layer)
+🔹 What it is:
+
+The brain of your backend.
+
+🔹 What it does:
+
+Talks to OpenAI
+
+Formats messages
+
+Returns AI response
+
+def get_ai_response(user_message):
+🔹 Why separate this?
+
+Because tomorrow you might:
+
+Change model
+
+Add prompt engineering
+
+Add memory
+
+Add database
+
+If logic is mixed inside routes → messy code.
+
+This separation makes code scalable.
+
+🔥 If you remove it:
+
+You’d have to put OpenAI logic inside route file (bad practice).
+
+==========================================
+
+7️⃣ routes/init.py and services/init.py
+🔹 What it is:
+
+Special Python file.
+
+🔹 What it does:
+
+Tells Python:
+
+"This folder is a module."
+
+
